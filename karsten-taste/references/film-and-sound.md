@@ -1,0 +1,10 @@
+## Product demos, launch films and sound
+
+- Use the feature before choosing the scene, frame or camera move. Show a real product action and result. In one example, the original input bar mattered. A floating typing effect lost the connection to the software. Match the recorded layout and state. Let the cursor travel in from off screen, tilt slightly with movement and land on the exact frame of the click. Do not hold an empty document while the feature is idle.
+- Reuse capture, composition, export and review tools. Let each feature determine its own storyboard. Give alternatives names. A new song or color treatment alone cannot make five different product stories.
+- For a launch film, identify the product connection before choosing spectacle. A spinning object can earn a continuous camera move. A scene that transforms can call for saturated color and music that picks up as the world changes. These are separate briefs.
+- For an explainer, use a concrete example before the data. Animate the graph or demonstration. Remove generic overlays and unreadable lower thirds. Keep the host pointing at the subject. Check actual phone-size playback for short-form work.
+- Make a short voice and sound test. Keep narration natural and full, with music below it. Land musical accents on key reveals. Time effects to meaningful actions. Keep a record of music and asset sources and usage rights. Check the mix through speakers and headphones. Review once muted for comprehension and once with sound for rhythm.
+- Watch the whole export. Inspect cuts, titles, clicks and state changes frame by frame. When revising one beat, play a few seconds before and after the join. Check that approved frames outside the changed interval survived.
+
+Use a reference shot log with entry and exit poses, duration, reveal, audio cue and cut. Inspect clips with video understanding where available. Consider [Remotion](https://www.remotion.dev/docs/) for programmed capture sequences or [Manim](https://docs.manim.community/) for mathematical examples.

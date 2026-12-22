@@ -1,0 +1,4 @@
+interface:
+  display_name: "Karsten Writing"
+  short_description: "Write and edit in Karsten’s natural voice"
+  default_prompt: "Use $karsten-writing to rewrite this the way Karsten would write it."

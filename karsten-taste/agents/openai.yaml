@@ -1,0 +1,4 @@
+interface:
+  display_name: "Karsten Taste"
+  short_description: "Product UI, interface copy, graphics, motion, 3D, film and sound"
+  default_prompt: "Use $karsten-taste to design, build or review this screen, graphic, scene or film. Preserve approved work. Verify the result in its final medium."
