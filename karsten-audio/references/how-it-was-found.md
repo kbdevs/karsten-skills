@@ -13,7 +13,7 @@ The recordings were talking-head videos shot with a camera a few meters away in 
 
 ## What the tests showed
 
-**Cleaning mattered most.** Every method got the same tone and loudness, so only the cleaning differed.
+**Cleaning mattered most.** Every method was filtered to the same tone and set to the same loudness, and no other step ran.
 
 | Cleaning | Clear in a noisy room (0-100) | Production (1-10) | Listener rating (1-5) |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ Longer two-microphone echo reduction and a beam aimed at the voice before the is
 
 ## Sources
 
-- [Moore and Tan 2003](https://pubmed.ncbi.nlm.nih.gov/12880052/): speech sounds natural only with everything from about 123 Hz to 10.9 kHz, and tilting it either way costs about the same.
+- [Moore and Tan 2003](https://pubmed.ncbi.nlm.nih.gov/12880052/): speech sounds clearly worse once it loses what lies below about 200 Hz or above about 11 kHz, and telephone sound rates very poorly. Tilting the tone costs about the same in either direction.
 - [Delaram et al. 2024](https://doi.org/10.1121/10.0034231): the average tone of men's and women's speech.
 - [Dialogue mixing for picture](https://www.production-expert.com/production-expert-1/professional-techniques-for-mixing-dialogue-for-picture) and [a spoken-word chain](https://violetrecording.com/how-to-mix-spoken-word-vocals/): clean first, then level, then tone, then light 2:1 to 3:1 compression.
 - [Leveling before compression](https://audizer.com/guides/how-to-level-a-vocal-before-compression/): how far to move single words.

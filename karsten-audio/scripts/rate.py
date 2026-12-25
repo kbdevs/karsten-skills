@@ -51,9 +51,9 @@ class Clarity:
         self.device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
         self.model = bundle.get_model().eval().to(self.device)
         letters = {letter: i for i, letter in enumerate(bundle.get_labels())}
-        self.words, self.ids, self.owner = words, [letters["|"]], [-1]
+        self.words, self.ids, self.owner = words, [], []
         for i, word in enumerate(words):
-            for letter in word + "|":
+            for letter in word + ("|" if i < len(words) - 1 else ""):  # | is the gap between two words
                 self.ids.append(letters[letter])
                 self.owner.append(i if letter != "|" else -1)
 

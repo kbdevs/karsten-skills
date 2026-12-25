@@ -14,7 +14,7 @@ import json
 
 import common as c
 import numpy as np
-from scipy.signal import butter, fftconvolve, firwin, firwin2, sosfiltfilt
+from scipy.signal import butter, firwin, firwin2, oaconvolve, sosfiltfilt
 
 # How people sound when they tell a story, in dB per ear-width band. Delaram et al. 2024, J. Acoust. Soc. Am. 156:3056, table II.
 STORY_F = np.array([87, 123, 163, 208, 258, 313, 375, 444, 520, 605, 700, 806, 924, 1055, 1201, 1364, 1545, 1747, 1972, 2222, 2501,
@@ -156,7 +156,7 @@ def same_tone(sound, words, amount=0.4):
         fir = firwin2(2047, np.r_[0, f[:-1], c.RATE / 2], 10 ** (np.r_[curve[0], curve[:-1], curve[-1]] / 20), fs=c.RATE)
         a, b = max(0, int((left - 0.03) * c.RATE)), min(len(sound), int((right + 0.03) * c.RATE))
         pad = max(0, a - 2048)
-        piece = fftconvolve(sound[pad : min(len(sound), b + 2048)], fir, "same")[a - pad : a - pad + b - a]
+        piece = oaconvolve(sound[pad : min(len(sound), b + 2048)], fir, "same")[a - pad : a - pad + b - a]
         fade, weight = int(0.06 * c.RATE), np.ones(b - a)
         if a > 0:
             weight[:fade] = c.ease(0, fade, np.arange(fade))
@@ -180,7 +180,7 @@ def steady_bass(sound, hz, amount=0.4):
 
 def clear_consonants(sound, lift=2.5, limit=19.0):
     """Quiet consonants up, sharp S sounds down. Vowels are left alone, so the voice gets clearer without getting brighter."""
-    low = fftconvolve(sound, firwin(511, 2600, fs=c.RATE), "same")
+    low = oaconvolve(sound, firwin(511, 2600, fs=c.RATE), "same")
     high = sound - low
     top, times = c.levels(high)
     top, under = c.smooth_db(top, 0.8), c.smooth_db(c.levels(low)[0], 1.5)
@@ -214,6 +214,8 @@ def quiet_ticks(sound, words, cuts):
 def shift(before, after):
     """How far the words moved, in ms. It should be 0."""
     a, b = (np.log(np.sqrt(10 ** (c.levels(x)[0] / 10)) + 1e-4) for x in (before, after))
+    if len(a) < 120:  # under 0.6 s there is nothing to compare
+        return 0
     a, b = a - a.mean(), b - b.mean()
     scores = [np.dot(a[40:-40], b[40 + d : len(b) - 40 + d]) for d in range(-39, 40)]
     return (int(np.argmax(scores)) - 39) * 5
@@ -248,7 +250,7 @@ def main():
     taste = TASTE + args.bass * BASS + args.middle * MIDDLE + args.treble * TREBLE
     target = natural(kind) + np.interp(np.log2(c.BANDS), np.log2(POINTS), taste)
     sound = even_words(sound, words)
-    sound = fftconvolve(sound, tone_filter(sound, target), "same")
+    sound = oaconvolve(sound, tone_filter(sound, target), "same")
     sound = same_tone(sound, words)
     sound = steady_bass(sound, hz)
     sound = clear_consonants(sound, limit=19.0 - args.s_sounds)

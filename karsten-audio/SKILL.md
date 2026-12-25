@@ -21,7 +21,7 @@ If the check fails or skips an update, use the installed copy. Preserve local ed
 
 1. **Ask for a closer recording.** A phone or a clip-on microphone near the mouth beats any repair. If the camera's own sound is all there is, carry on.
 2. **Look before you change anything.** Draw the opening line with `spectrogram.py`, next to a reference he likes if there is one. Haze between the words is echo and hiss. An empty bottom and an empty top are what make a voice tinny.
-3. **Clean the untouched recording, once.** `clean.py` filters each microphone on its own and averages the results. Never run another noise or echo remover before it. That cost more quality than any later step could win back.
+3. **Clean the untouched recording, once.** `clean.py` filters each microphone on its own, when the two hear different things, and averages the results. Never run another noise or echo remover before it. That cost more quality than any later step could win back.
 4. **Shape it.** `voice.py` evens out the words, brings back the bottom, softens the top, keeps every passage in the same tone and sets the loudness.
 5. **Check it**, then **let him choose.** Both are covered below.
 
@@ -31,7 +31,7 @@ python3 scripts/clean.py recording.mp4 clean.wav     # about 40 s per minute of 
 python3 scripts/voice.py clean.wav final.wav         # his sound
 ```
 
-The scripts read any video or audio file and never move the timing, so the result drops back under the picture. For an edited video, use the sound of the original takes. Pass the edit points with `--cuts` and the word timings behind the captions with `--words`. Read `references/recipe.md` before you change a step or rebuild the sound in another tool.
+The scripts read any video or audio file and never move the timing, so the result drops back under the picture. For an edited video, use the sound of the original takes. Pass the edit points with `--cuts` and the word timings behind the captions with `--words`. `voice.py` needs about 8 GB of memory for a 19-minute recording, so split anything much longer at a pause. Read `references/recipe.md` before you change a step or rebuild the sound in another tool.
 
 ## Turn his words into changes
 
@@ -50,7 +50,7 @@ The scripts read any video or audio file and never move the timing, so the resul
 
 - Send audio files, not video clips, while the sound is still open.
 - Give every version a number and never reuse one. Put the sound he has now first.
-- Keep every version at the same loudness, because louder always seems better. `clips.py` does this. It also makes one file that plays them in a row with the number spoken before each.
+- Keep every version at the same loudness, because louder always seems better. `clips.py` does this. It also makes one file that plays them in a row, on a Mac with the number spoken before each.
 - Make ten to twenty versions when he asks for a wide search, and two or three when he is close. In a wide search, vary one thing per group, such as tone in one group and cleaning in the other, so he can pick one from each.
 - Name your pick and the reason in one line. Say that you can't hear it and what you measured instead. His ear decides.
 

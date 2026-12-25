@@ -23,7 +23,7 @@ use_own_python()
 
 import numpy as np  # noqa: E402
 from scipy.ndimage import gaussian_filter1d as smooth  # noqa: E402
-from scipy.signal import butter, lfilter, sosfiltfilt, stft  # noqa: E402
+from scipy.signal import butter, lfilter, sosfiltfilt  # noqa: E402
 import soundfile  # noqa: E402
 
 RATE = 48000
@@ -47,11 +47,11 @@ def read(path, start=0.0, end=None):
         command += ["-t", str(end - start)]
     command += ["-i", str(path), "-map", "0:a:0", "-ar", str(RATE), "-f", "f32le", "-"]
     data = subprocess.run(command, capture_output=True, check=True).stdout
-    return np.frombuffer(data, np.float32).reshape(-1, channels)[:, :2].astype(np.float64)
+    return np.frombuffer(data, np.float32).reshape(-1, channels)[:, :2]
 
 
 def mono(path, start=0.0, end=None):
-    return read(path, start, end).mean(1)
+    return read(path, start, end).mean(1, dtype=np.float64)
 
 
 def write(path, sound):
@@ -79,15 +79,16 @@ def loudness(sound):
 
 
 def set_loudness(sound, target=-16.0, ceiling=-1.5):
-    """Bring a sound to a loudness without letting any peak pass the ceiling."""
-    gain = target - loudness(sound)[0]
-    for _ in range(5):
+    """Bring a sound to a loudness without letting any peak pass the ceiling, not even between two samples."""
+    gain, limit = target - loudness(sound)[0], ceiling
+    for _ in range(6):
         out = through_ffmpeg(sound * 10 ** (gain / 20),
-                             f"alimiter=limit={10 ** (ceiling / 20):.4f}:attack=4:release=60:level=disabled:latency=1")
-        miss = target - loudness(out)[0]
-        if abs(miss) < 0.1:
+                             f"alimiter=limit={10 ** (limit / 20):.4f}:attack=4:release=60:level=disabled:latency=1")
+        level, peak = loudness(out)
+        if abs(target - level) < 0.1 and peak <= ceiling + 0.05:
             break
-        gain += miss
+        gain += target - level
+        limit -= max(0.0, peak - ceiling)
     return out
 
 
@@ -128,10 +129,21 @@ def tone(sound):
     """The tone of a voice: the level in each third of an octave, against everything from 200 to 3000 Hz.
 
     Only the loudest 40% of moments count, so pauses and noise do not. Also returns a finer curve for finding narrow rings."""
-    f, _, spectrum = stft(sound, RATE, nperseg=8192, noverlap=6144)
-    power = np.abs(spectrum) ** 2
-    voice = power[(f > 150) & (f < 6000)].sum(0)
-    power = power[:, voice > np.percentile(voice, 60)].mean(1)
+    size, hop = 8192, 2048
+    if len(sound) < size:
+        sound = np.pad(sound, (0, size - len(sound)))
+    window, f = np.hanning(size + 1)[:-1], np.fft.rfftfreq(size, 1 / RATE)
+    moments = np.lib.stride_tricks.sliding_window_view(sound, size)[::hop]
+    batches = [moments[i : i + 256] for i in range(0, len(moments), 256)]  # about ten seconds at a time
+    spectra = lambda batch: np.abs(np.fft.rfft(batch * window, axis=1)) ** 2 / window.sum() ** 2
+    voice = np.concatenate([spectra(b)[:, (f > 150) & (f < 6000)].sum(1) for b in batches])
+    loud = voice >= np.percentile(voice, 60)
+    power, count = np.zeros(len(f)), 0
+    for i, batch in enumerate(batches):
+        keep = loud[i * 256 : i * 256 + len(batch)]
+        power += spectra(batch)[keep].sum(0)
+        count += keep.sum()
+    power /= count
     whole = 10 * np.log10(power[(f > 200) & (f < 3000)].sum() + 1e-20)
     thirds = np.array([10 * np.log10(power[(f >= c / 1.122) & (f < c * 1.122)].sum() + 1e-20) for c in BANDS]) - whole
     fine_f = np.geomspace(150, 9000, 240)

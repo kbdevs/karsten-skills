@@ -4,7 +4,7 @@ These are the steps in `clean.py` and `voice.py`, in order. The order matters: c
 
 ## 1. Clean
 
-- Run the [Inworld voice isolator](https://github.com/inworld-ai/voice-isolator), model `voice-isolator-v1`, on the left microphone, the right microphone and the two together. Use v1. It also removes room echo, which v1.5 leaves in.
+- Run the [Inworld voice isolator](https://github.com/inworld-ai/voice-isolator), model `voice-isolator-v1`, on the two microphones together, on the left one and on the right one. If the two are more than 0.98 alike, once is enough. Use v1. It also removes room echo, which v1.5 leaves in.
 - Line the results up, match their level and average them. The voice adds up. What each pass got wrong mostly cancels.
 - Start from the untouched recording. The isolator masks what isn't the voice. It doesn't generate speech.
 
@@ -31,7 +31,7 @@ Measure the tone of the loudest 40% of moments in thirds of an octave. Then filt
 
 ## 4. Keep it the same throughout
 
-- **Every passage.** A voice gets duller when the head turns away. Correct each stretch of three to nine seconds toward the overall tone, by 40% of the difference and at most 5 dB.
+- **Every passage.** A voice gets duller when the head turns away. Correct each stretch of a few seconds, split at pauses, toward the overall tone, by 40% of the difference and at most 2 dB.
 - **The bottom.** A room makes low notes swell and vanish. Hold the band from 0.66 to 1.48 times the voice's pitch at a constant share of the voice, by 40% of the deviation and at most 5 dB.
 
 ## 5. Consonants and S sounds

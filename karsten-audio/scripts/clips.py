@@ -23,9 +23,10 @@ def save(path, sound):
 
 
 def ending(sound, seconds=0.06):
-    fade = int(seconds * c.RATE)
+    fade = min(int(seconds * c.RATE), len(sound))
     sound = sound.copy()
-    sound[-fade:] *= np.linspace(1, 0, fade)
+    if fade:
+        sound[-fade:] *= np.linspace(1, 0, fade)
     return sound
 
 
@@ -52,11 +53,13 @@ def main():
     row, numbers = [], []
     for version in args.versions:
         number, name, path = version.split("=", 2)
+        if not re.fullmatch(r"\w+", number):
+            parser.error(f"use a plain number before the first =, not {number!r}")
         sound = c.set_loudness(c.mono(path, args.start, args.end))
         slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
         save(args.folder / f"{number}-{slug}.mp3", ending(sound))
         print(f"{number}-{slug}.mp3: {c.loudness(sound)[0]:.1f} LUFS")
-        short = sound[: int(((args.row_to or args.end) - args.start) * c.RATE)]
+        short = c.set_loudness(sound[: int(((args.row_to or args.end) - args.start) * c.RATE)])  # matched again, or a loud start would win
         row += [spoken(number), ending(short, 0.08), np.zeros(int(0.35 * c.RATE))]
         numbers.append(number)
     if len(numbers) > 1:
