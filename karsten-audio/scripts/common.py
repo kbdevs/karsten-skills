@@ -130,8 +130,7 @@ def tone(sound):
 
     Only the loudest 40% of moments count, so pauses and noise do not. Also returns a finer curve for finding narrow rings."""
     size, hop = 8192, 2048
-    if len(sound) < size:
-        sound = np.pad(sound, (0, size - len(sound)))
+    sound = np.pad(sound, (0, max(size - len(sound), (size - len(sound)) % hop)))  # so the last words count too
     window, f = np.hanning(size + 1)[:-1], np.fft.rfftfreq(size, 1 / RATE)
     moments = np.lib.stride_tricks.sliding_window_view(sound, size)[::hop]
     batches = [moments[i : i + 256] for i in range(0, len(moments), 256)]  # about ten seconds at a time

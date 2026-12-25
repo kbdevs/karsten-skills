@@ -54,8 +54,8 @@ def main():
     parser.add_argument("--to", dest="end", type=float, required=True)
     args = parser.parse_args()
 
-    if args.end - args.start < 0.2:
-        parser.error("choose a stretch of at least 0.2 seconds")
+    if not 0.2 <= args.end - args.start <= 60:
+        parser.error("choose a stretch between 0.2 and 60 seconds. A few seconds are the easiest to read")
     labels, paths = zip(*(version.rsplit("=", 1) for version in args.versions))
     spectra = [spectrum(c.mono(path, args.start, args.end)) for path in paths]
     brightest = max(-100.0, *(np.percentile(level, 99.8) for _, level in spectra))  # one scale, so the colours can be compared
