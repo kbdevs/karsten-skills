@@ -1,0 +1,12 @@
+# Tested together on an Apple silicon Mac, December 2026.
+inworld-voice-isolation==1.5.0
+torch==2.16.0
+torchaudio==2.11.1
+audiobox_aesthetics==0.0.4
+distillmos==0.9.1
+onnxruntime==1.32.0
+huggingface_hub>=2.8
+numpy>=2.2,<2.5
+scipy>=1.17
+soundfile>=0.14
+pillow>=11

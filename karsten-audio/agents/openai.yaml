@@ -1,0 +1,4 @@
+interface:
+  display_name: "Karsten Audio"
+  short_description: "Clean, level and tone a recorded voice, and compare versions"
+  default_prompt: "Use $karsten-audio to make this recording sound great. Keep my real voice and give me a few versions to choose from."
