@@ -61,4 +61,4 @@ Slow metaphors, history lessons, realistic 3D scenes with floating captions, fas
 - Send a table with each film, the original it follows and its music credit. Add small copies for chat and full quality for posting.
 - Ask which ones Karsten likes and what feels off. Then change only what was named.
 
-To see the gallery quickly, request the home page with the header `RSC: 1`. Its data lists every film with a `videoUrl`. The ID in that address opens a sheet of stills at `https://image.mux.com/<id>/storyboard.jpg`.
+To see the gallery quickly, request the home page with the header `RSC: 1`. Its data lists every film with a `videoUrl`. The ID in that address opens a sheet of stills at `https://image.mux.com/<id>/storyboard.jpg`. The film itself streams from `https://stream.mux.com/<id>.m3u8`. Download the ten you chose for study only, and delete them afterwards.
