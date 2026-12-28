@@ -1,6 +1,6 @@
 ---
 name: karsten-taste
-description: Design, build and review frontend UI, websites, mobile apps, macOS DMG installer windows, dashboards, graphics, 3D scenes and product videos with Karsten’s taste. Use Batuhan Karasakal’s UX Writing for interface copy and Emil Kowalski’s skills for UI research, prototyping, interactions, animation, gestures and testing. Also use for visual direction, references, sound for picture, critique and revisions.
+description: Design, build and review frontend UI, websites, mobile apps, macOS DMG installer windows, dashboards, graphics, 3D scenes, product videos and launch videos with Karsten’s taste. Use Batuhan Karasakal’s UX Writing for interface copy and Emil Kowalski’s skills for UI research, prototyping, interactions, animation, gestures and testing. Also use for visual direction, references, sound for picture, critique and revisions.
 ---
 
 # Karsten Taste
@@ -39,6 +39,10 @@ If updated, reread this file and any guides already loaded before you start the 
 - **Open design questions.** Use `references/inspiration-sources.md` and `examples/decisions.md`. For macOS installer windows, start with Pretty DMG. Look at the relevant screen or shot. Record the behavior or visual choice worth adapting and how to test it. Skip reference research for routine corrections.
 
 Optional separate skills include `better-ui` for component polish, `better-typography` for type and `better-colors` for palettes. If a tool is absent, use the guidance here. Report only what you inspected.
+
+## Launch videos
+
+When the task is a launch video, make ten unless Karsten names another number. Each one copies the format of a different film on [lowkey.so](https://lowkey.so), with the product’s own idea, pictures, words and sound. Learn the product, pick ten formats from the whole gallery, study each original frame by frame, storyboard, then build. Read `references/launch-videos.md` first. It has the full plan, what makes these films good and what missed before.
 
 ## Verify and deliver
 
