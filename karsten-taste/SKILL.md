@@ -1,6 +1,6 @@
 ---
 name: karsten-taste
-description: Design, build and review frontend UI, websites, mobile apps, macOS DMG installer windows, dashboards, graphics, 3D scenes, product videos and launch videos with Karsten’s taste. Use Batuhan Karasakal’s UX Writing for interface copy and Emil Kowalski’s skills for UI research, prototyping, interactions, animation, gestures and testing. Also use for visual direction, references, sound for picture, critique and revisions.
+description: Design, build and review frontend UI, websites, mobile apps, macOS DMG installer windows, dashboards, graphics, 3D scenes, product videos and launch videos with Karsten’s taste. Use Riley Hennigh’s Better Microcopy and Batuhan Karasakal’s UX Writing for interface copy and Emil Kowalski’s skills for UI research, prototyping, interactions, animation, gestures and testing. Also use for visual direction, references, sound for picture, critique and revisions.
 ---
 
 # Karsten Taste
@@ -31,7 +31,7 @@ If updated, reread this file and any guides already loaded before you start the 
 
 - **All UI work, including mobile and frontend.** Read `references/emil.md` and apply the matching bundled skill before you design, implement or review. Use `emil-design-eng` for general UI craft. For a specific problem, start with the specialist. Read only the files needed for the current decision. Use the bundled versions even if older copies are installed separately.
 - **Screens and components.** Read `references/content-austerity.md` and `references/craft-system.md`. Audit each visible element. Use `references/karsten-ui-defaults.md` for operational tools and `references/expo-ai-design-principles.md` for broad critique.
-- **Interface copy.** When writing or reviewing UI strings, read `references/ux-writing/SKILL.md`. Use the same term for the same thing across screens. Name the action on the button. Explain what failed and how to recover. Give an empty state one useful next step. Check the wording against the actual behavior.
+- **Interface copy.** When writing or reviewing UI strings, read `references/better-microcopy/SKILL.md` to decide which words the screen needs, then `references/ux-writing/SKILL.md` to word them. Use the same term for the same thing across screens. Name the action on the button. Explain what failed and how to recover. Give an empty state one useful next step. Check the wording against the actual behavior.
 - **Mobile and input.** Add `references/native-and-input.md` for gestures, native apps, widgets and cross-platform behavior. Choose the Emil guide for the actual platform.
 - **Dashboards and reports.** Read `references/data-graphics.md` for charts, interactive data and published figures. Follow the product’s chart guidance.
 - **Marketing and art.** Read `references/brand-and-art.md` for public pages, editorial design, branding, photography and illustration.
